@@ -1,0 +1,327 @@
+:root {
+    --netflix-red: #e50914;
+    --dark-bg: #141414;
+    --text-color: #ffffff;
+    --navbar-bg: rgba(20, 20, 20, 0.95);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease;
+    z-index: 100;
+}
+
+.navbar.scrolled {
+    background-color: var(--dark-bg);
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.logo {
+    color: var(--netflix-red);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: #e5e5e5;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #b3b3b3;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon {
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.btn-signin {
+    background-color: var(--netflix-red);
+    color: white;
+    padding: 6px 16px;
+    font-size: 0.9rem;
+    border-radius: 4px;
+}
+
+.btn-signin:hover {
+    background-color: #f40612;
+}
+
+.profile-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.profile {
+    width: 32px;
+    height: 32px;
+    background-color: #333;
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png');
+    background-size: cover;
+    border-radius: 4px;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 40px;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.9);
+    border: 1px solid #333;
+    padding: 10px;
+    border-radius: 4px;
+    min-width: 120px;
+}
+
+.profile-container:hover .dropdown {
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown-item {
+    background: none;
+    border: none;
+    color: white;
+    padding: 8px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.dropdown-item:hover {
+    text-decoration: underline;
+}
+
+/* Hero Section */
+.hero {
+    height: 80vh;
+    background-size: cover;
+    background-position: center center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-left: 4%;
+    background-image: url('assets/hero_bg.png'); /* Will be injected if exists */
+}
+
+.hero-content {
+    max-width: 600px;
+    z-index: 10;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+}
+
+.hero-description {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+    font-weight: 400;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 10px 25px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+}
+
+.btn-play {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.btn-play:hover {
+    background-color: rgba(255,255,255,0.75);
+}
+
+.btn-more {
+    background-color: rgba(109, 109, 110, 0.7);
+    color: #ffffff;
+}
+
+.btn-more:hover {
+    background-color: rgba(109, 109, 110, 0.4);
+}
+
+.hero-fadeBottom {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 250px;
+    background-image: linear-gradient(
+        180deg,
+        transparent,
+        rgba(20,20,20,0.61),
+        var(--dark-bg)
+    );
+}
+
+/* Rows */
+.main-content {
+    margin-top: -50px;
+    position: relative;
+    z-index: 10;
+    padding-bottom: 50px;
+}
+
+.row {
+    margin-left: 4%;
+    margin-bottom: 30px;
+}
+
+.row h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #e5e5e5;
+    margin-bottom: 15px;
+}
+
+.row-posters {
+    display: flex;
+    overflow-y: hidden;
+    overflow-x: scroll;
+    padding: 20px 0;
+    gap: 12px;
+    scroll-behavior: smooth;
+    align-items: stretch;
+}
+
+.row-posters::-webkit-scrollbar {
+    display: none; /* Hide scrollbar for Chrome, Safari and Opera */
+}
+.row-posters {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+.movie-card {
+    min-width: 200px;
+    width: 200px;
+    height: 300px;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 300ms ease, box-shadow 300ms ease;
+    cursor: pointer;
+}
+
+.movie-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.65) 100%);
+}
+
+.movie-card:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+}
+
+.movie-badge,
+.movie-title {
+    position: relative;
+    z-index: 1;
+}
+
+.movie-badge {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: #e0f2fe;
+}
+
+.movie-title {
+    font-size: 1.15rem;
+    line-height: 1.2;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.row-poster {
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    .hero-description {
+        font-size: 1rem;
+    }
+    .row-poster {
+        width: 150px;
+        height: 225px;
+    }
+}
